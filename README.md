@@ -1,4 +1,25 @@
-## 1. Set Up the Environment
+# [ICML'26] Learning Stochastic Bridges for Video Object Removal via Video-to-Video Translation
+
+<h3 align="center">
+  <a href="https://bridgeremoval.github.io/">🌐 Project Page</a>
+  &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2601.12066">📄 Paper</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/MTLab/BridgeRemoval">💻 Code</a>
+</h3>
+
+<h3 align="center">
+  <a href="https://huggingface.co/zijielou/BridgeRemoval">🤗 Model</a>
+  &nbsp;·&nbsp;
+  <a href="https://huggingface.co/datasets/zijielou/BridgeRemoval-Bench">🤗 BridgeRemoval-Bench</a>
+</h3>
+
+## Framework
+<p align="center">
+  <img src="assets/network.png" width="100%">
+</p>
+
+## Environment Setup
 
 ```bash
 conda create -n bridgeremoval python=3.12 pip -y
@@ -8,7 +29,7 @@ python -m pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/
 python -m pip install -r requirements.txt
 ```
 
-## 2. Download Model Weights
+## Download Model Weights
 
 Download the VAE, UMT5 encoder, and tokenizer from the official Wan2.1-Fun-V1.1-1.3B-InP model repository. Place them in `base_model/` next to the inference script, preserving the `google/umt5-xxl/` directory structure. [Official Wan 1.3B model files](https://huggingface.co/alibaba-pai/Wan2.1-Fun-V1.1-1.3B-InP/tree/main)
 
@@ -20,7 +41,7 @@ base_model/
     └── umt5-xxl/
 ```
 
-## 3. Download Benchmark Data
+## Download Benchmark Data
 
 Download `BridgeRemoval-Bench.csv` and place it next to `BridgeRemoval_inference.py`. [Download the CSV](https://huggingface.co/datasets/zijielou/BridgeRemoval-Bench/resolve/main/BridgeRemoval-Bench.csv)
 
@@ -37,7 +58,7 @@ BridgeRemoval/
         └── stock_videos_01.mp4
 ```
 
-## 4. Run Inference
+## Run Inference
 
 Run inference on the first row of the CSV to check that it produces an output. Remove `--limit 1` to process the entire CSV.
 
@@ -49,3 +70,17 @@ python BridgeRemoval_inference.py \
   --output-dir ./results \
   --limit 1
 ```
+
+## Citation
+If you use this code for your research, please cite our paper
+```
+@inproceedings{lou2026learning,
+  title={Learning Stochastic Bridges for Video Object Removal via Video-to-Video Translation},
+  author={Lou, Zijie and Feng, Xiangwei and Wang, Jiaxin and Yao, Jiangtao and Che, Fei and Liu, Tianbao and Wu, Chengjing and Qu, Xiaochao and Liu, Luoqi and Liu, Ting},
+  booktitle={ICML},
+  year={2026}
+}
+```
+## License
+Licensed under a [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) for Non-commercial use only.
+Any commercial use should get formal permission first.
